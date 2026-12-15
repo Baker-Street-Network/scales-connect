@@ -12,9 +12,23 @@ namespace BakerScaleConnect.Services
     public class WebServerHostedService(
         ILogger<WebServerHostedService> logger,
         IServiceProvider serviceProvider,
-        IHostApplicationLifetime lifetime) : BackgroundService
+        IHostApplicationLifetime lifetime,
+        AppSettings settings) : BackgroundService
     {
-        private const string ListenUrl = "http://localhost:5000";
+        private readonly string ListenUrl = BuildListenUrl(settings, logger);
+
+        private static string BuildListenUrl(AppSettings settings, ILogger logger)
+        {
+            int port = settings.WebServer.Port;
+            if (port is < 1 or > 65535)
+            {
+                logger.LogWarning(
+                    "WebServer.Port {Port} in settings.json is not a valid port. Using {Default}.",
+                    port, AppSettings.WebServerConfig.DefaultPort);
+                port = AppSettings.WebServerConfig.DefaultPort;
+            }
+            return $"http://localhost:{port}";
+        }
 
         // Velopack restarts the app by launching the new copy while the old one is
         // still releasing the port, so the first bind failure is usually just handoff.

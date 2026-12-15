@@ -18,6 +18,7 @@ namespace BakerScaleConnect
         public AriesConfig Aries { get; set; } = new();
         public CashDrawerConfig CashDrawer { get; set; } = new();
         public ScannerConfig Scanner { get; set; } = new();
+        public WebServerConfig WebServer { get; set; } = new();
 
         public class PaxTerminalConfig
         {
@@ -52,6 +53,18 @@ namespace BakerScaleConnect
             /// connected. Empty = use the first one discovered.
             /// </summary>
             public string SerialNumber { get; set; } = "";
+        }
+
+        public class WebServerConfig
+        {
+            public const int DefaultPort = 5000;
+
+            /// <summary>
+            /// Port the local HTTP API listens on (http://localhost:{Port}). Set in
+            /// settings.json only; there is no UI for it. Read at startup, so a change
+            /// needs an app restart.
+            /// </summary>
+            public int Port { get; set; } = DefaultPort;
         }
 
         /// <summary>
