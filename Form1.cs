@@ -1180,8 +1180,10 @@ namespace BakerScaleConnect
                 // Create the payment request
                 var request = new Controllers.Models.PaxCreditRequest
                 {
-                    Amount = amount.ToString("F0"),
-                    EcrReferenceNumber = $"TEST-{DateTime.Now:yyyyMMddHHmmss}",
+                    // PaxService takes cents; only the web API converts from dollars.
+                    Amount = decimal.Round(amount * 100).ToString("F0", System.Globalization.CultureInfo.InvariantCulture),
+                    // TSYS Sierra rejects ECR references over 16 characters with 100003 REFERENCE INVALID.
+                    EcrReferenceNumber = $"T-{DateTime.Now:yyMMddHHmmss}",
                     TransactionType = "Sale"
                 };
 

@@ -49,7 +49,7 @@ All payment calls use `POST http://localhost:5000/api/pax/credit` with `Content-
 
 ### 3.2 `ecrReferenceNumber`
 
-Required on every call. Use a new, unique value per call. Odoo's format (`S-`/`R-`/`V-`/`B-` plus 10 uppercase letters and digits, 12 characters) fits PAX's limit of 32 characters. PAX documents the value as echoed back unchanged, both in the top-level `ecrReferenceNumber` and in `TraceInformation.EcrReferenceNumber`. It is also the search key for the lookup (section 9).
+Required on every call. Use a new, unique value per call. Odoo's format (`S-`/`R-`/`V-`/`B-` plus 10 uppercase letters and digits, 12 characters) fits. Keep it to 16 characters or fewer: PAX documents a limit of 32, but the BroadPOS TSYS Sierra app rejects anything longer than 16 with `100003` `REFERENCE INVALID`. PAX documents the value as echoed back unchanged, both in the top-level `ecrReferenceNumber` and in `TraceInformation.EcrReferenceNumber`. It is also the search key for the lookup (section 9).
 
 ### 3.3 `amount`
 
